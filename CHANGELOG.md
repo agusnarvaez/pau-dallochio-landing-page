@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/agusnarvaez/pau-dallochio-landing-page/compare/v1.2.0...v1.3.0) (2026-11-29)
+
+
+### Features
+
+* mailing-api y reviews-api desde el VPS (Fase 7 de bapps-console) ([#47](https://github.com/agusnarvaez/pau-dallochio-landing-page/issues/47)) ([bb99b02](https://github.com/agusnarvaez/pau-dallochio-landing-page/commit/bb99b024265ed514fd6317703b6cbc836a536f72))
+
 ## [1.2.0](https://github.com/agusnarvaez/pau-dallochio-landing-page/compare/v1.1.1...v1.2.0) (2026-10-31)
 
 
