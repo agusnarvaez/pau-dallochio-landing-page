@@ -3,9 +3,9 @@ export const environment = {
   TOKKOBROKER_KEY: 'REPLACE_ME',
   sanity_key: 'REPLACE_ME',
   mail_api_dev: 'http://localhost:3000',
-  mail_api_prod: 'https://mailing-api.fly.dev',
+  mail_api_prod: 'https://mailing-api.bapps.com.ar',
   maps_key: 'REPLACE_ME',
   reviews_api_dev: 'http://localhost:3000',
-  reviews_api_prod: 'https://bapps-reviews-api.fly.dev',
+  reviews_api_prod: 'https://reviews-api.bapps.com.ar',
   place_id: 'REPLACE_ME',
 }

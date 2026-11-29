@@ -21,10 +21,10 @@ writeFileSync(
   TOKKOBROKER_KEY: ${v('TOKKOBROKER_KEY', 'tokkoKey')},
   sanity_key: ${v('SANITY_KEY', 'sanityKey')},
   mail_api_dev: 'http://localhost:3000',
-  mail_api_prod: ${v('MAIL_API_PROD', 'https://mailing-api.fly.dev')},
+  mail_api_prod: ${v('MAIL_API_PROD', 'https://mailing-api.bapps.com.ar')},
   maps_key: ${v('MAPS_KEY', 'mapsKey')},
   reviews_api_dev: 'http://localhost:3000',
-  reviews_api_prod: ${v('REVIEWS_API_PROD', 'https://bapps-reviews-api.fly.dev')},
+  reviews_api_prod: ${v('REVIEWS_API_PROD', 'https://reviews-api.bapps.com.ar')},
   place_id: ${v('PLACE_ID', 'placeId')},
 }
 `,
