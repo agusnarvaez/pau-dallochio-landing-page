@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.1](https://github.com/agusnarvaez/pau-dallochio-landing-page/compare/v1.3.0...v1.3.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* avisos de seguridad en dependencias y más tiempo en el e2e del catálogo ([#50](https://github.com/agusnarvaez/pau-dallochio-landing-page/issues/50)) ([1c51e01](https://github.com/agusnarvaez/pau-dallochio-landing-page/commit/1c51e0149afbf85a838ef7c9ad01f1c4322b84cd))
+
 ## [1.3.0](https://github.com/agusnarvaez/pau-dallochio-landing-page/compare/v1.2.0...v1.3.0) (2026-11-29)
 
 
