@@ -9,7 +9,8 @@ test('home → catálogo → ficha', async ({ page, paso }) => {
 
   await page.getByRole('main').getByRole('button', { name: 'Comprar' }).click()
   await expect(page).toHaveURL(/\/catalogo/)
-  await expect(page.getByRole('heading', { level: 1, name: /opciones/ })).toBeVisible()
+  // El catálogo sale de la API de Tokko: 5 s no alcanzan si responde lento.
+  await expect(page.getByRole('heading', { level: 1, name: /opciones/ })).toBeVisible({ timeout: 20_000 })
   await paso('catalogo')
 
   await page.getByRole('list', { name: 'Resultados de propiedades' }).getByRole('link').first().click()
