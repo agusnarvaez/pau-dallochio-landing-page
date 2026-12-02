@@ -61,6 +61,10 @@
   },
   "overrides": {
     "webpack-dev-middleware": "^7.4.6",
-    "uuid": "^11.1.1"
+    "uuid": "^11.1.1",
+    "http-proxy-middleware": "^4.2.2",
+    "terser": "^5.51.4",
+    "ws": "^8.23.1",
+    "minimatch@^10.0.0": "^11.0.10"
   }
 }
