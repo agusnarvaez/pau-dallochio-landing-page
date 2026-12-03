@@ -1,0 +1,16 @@
+<section>
+  <p class="services-intro">
+    Acompañamos cada etapa de tu operación inmobiliaria. También trabajamos
+    <span class="bold">sucesiones</span> y
+    <span class="bold">gestoría de informes en CABA</span>.
+  </p>
+  <ul class="services-grid">
+    @for (service of services; track service.title) {
+      <li class="service-card">
+        <i [class]="service.icon" aria-hidden="true"></i>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.text }}</p>
+      </li>
+    }
+  </ul>
+</section>

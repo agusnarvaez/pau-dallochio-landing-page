@@ -8,4 +8,5 @@ export const environment = {
   reviews_api_dev: 'http://localhost:3000',
   reviews_api_prod: 'http://localhost:3000',
   place_id: 'ChIJDSkd2Gy1vJUR1sa9XmBZbUE',
+  review: false,
 }

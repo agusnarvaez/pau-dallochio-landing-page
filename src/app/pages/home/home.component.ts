@@ -6,6 +6,7 @@ import {
   HomeFaqComponent,
 } from '../../sections/home/home-faq/home-faq.component'
 import { HomeStudioComponent } from '../../sections/home/home-studio/home-studio.component'
+import { HomeServicesComponent } from '../../sections/home/home-services/home-services.component'
 import { HomeReviewsComponent } from '../../sections/home/home-reviews/home-reviews.component'
 import { HomeContactComponent } from '../../sections/home/home-contact/home-contact.component'
 import { SeoService } from '../../services/seo/seo.service'
@@ -15,6 +16,7 @@ import { SeoService } from '../../services/seo/seo.service'
   imports: [
     HomeBannerComponent,
     HomeStudioComponent,
+    HomeServicesComponent,
     HomeReviewsComponent,
     HomeFaqComponent,
     HomeContactComponent,

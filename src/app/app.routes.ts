@@ -22,9 +22,9 @@ export const routes: Routes = [
         title:
           'Paula Dallochio - Martillera y Corredora Inmobiliaria Profesional',
         description:
-          'Descubre a Paula Dallochio, Martillera y Corredora Inmobiliaria con enfoque dedicado, preventivo y proactivo para la compra, venta y alquiler de propiedades.',
+          'Descubre a Paula Dallochio, Martillera y Corredora Inmobiliaria con enfoque dedicado, preventivo y proactivo para la compra, venta y alquiler de propiedades. Sucesiones y gestoría de informes en CABA.',
         keywords:
-          'Paula Dallochio, inmobiliaria, bienes raices, propiedades en venta, propiedades en alquiler, corredora inmobiliaria',
+          'Paula Dallochio, inmobiliaria, bienes raices, propiedades en venta, propiedades en alquiler, corredora inmobiliaria, sucesiones, gestoria de informes CABA, informe de dominio, informe de inhibicion',
       } satisfies SeoRouteData,
     },
   },

@@ -6,6 +6,7 @@ import { FooterComponent } from './components/footer/footer.component'
 import { LoaderService } from './services/loader/loader.service'
 import { ToastContainerComponent } from './components/toast-container/toast-container.component'
 import { SeoService } from './services/seo/seo.service'
+import { environment } from '../environments/environment'
 
 @Component({
   selector: 'app-root',
@@ -26,6 +27,18 @@ export class AppComponent {
     private seoService: SeoService,
   ) {
     this.seoService.init()
+    if (environment.review) this.loadReviewTool()
+  }
+
+  // Herramienta de revisión (marcar zonas y mandarlas por mail). Solo con REVIEW=1 en el build (testing).
+  private loadReviewTool(): void {
+    const css = document.createElement('link')
+    css.rel = 'stylesheet'
+    css.href = 'assets/revision/revision.css'
+    const js = document.createElement('script')
+    js.type = 'module'
+    js.src = 'assets/revision/revision.js'
+    document.head.append(css, js)
   }
   show = false
   title = 'pau-dallochio-landing-page'

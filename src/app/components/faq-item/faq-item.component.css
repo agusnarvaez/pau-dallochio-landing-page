@@ -7,10 +7,15 @@
     justify-content: space-between;
     align-items: stretch;
     overflow: hidden;
-    border: 0.5px solid var(--primary-color);
+    border: 1px solid rgba(157, 148, 128, 0.45);
     border-radius: 0.3rem;
     cursor: pointer;
     transition: all 0.5s ease-in-out;
+}
+
+.faq-item:hover,
+.faq-item.show{
+    border-color: var(--primary-color);
 }
 
 
