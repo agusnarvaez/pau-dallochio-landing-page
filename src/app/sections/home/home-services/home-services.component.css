@@ -82,9 +82,9 @@ section {
   .service-card {
     padding: 2.5rem;
   }
+  /* Sin desplazamiento ni cursor de mano: las tarjetas informan, no se clickean. */
   .service-card:hover {
-    border-color: var(--primary-color);
-    transform: translateY(-0.4rem);
+    border-color: rgba(184, 14, 59, 0.45);
   }
   .services-intro {
     font-size: 2.2rem;
