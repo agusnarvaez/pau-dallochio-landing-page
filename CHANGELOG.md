@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.4.0](https://github.com/agusnarvaez/pau-dallochio-landing-page/compare/v1.3.1...v1.4.0) (2026-12-04)
+
+
+### Features
+
+* servicios (sucesiones y gestoría de informes en CABA) y herramienta de revisión en testing ([#52](https://github.com/agusnarvaez/pau-dallochio-landing-page/issues/52)) ([57ee269](https://github.com/agusnarvaez/pau-dallochio-landing-page/commit/57ee269aa11c18d1b48987dbe0941f685d2e40aa))
+
+
+### Bug Fixes
+
+* las tarjetas de servicios no fingen ser clickeables ([#54](https://github.com/agusnarvaez/pau-dallochio-landing-page/issues/54)) ([9d385ca](https://github.com/agusnarvaez/pau-dallochio-landing-page/commit/9d385ca0f7293e270e4ee7782666f2ce475c684b))
+
 ## [1.3.1](https://github.com/agusnarvaez/pau-dallochio-landing-page/compare/v1.3.0...v1.3.1) (2026-12-02)
 
 
