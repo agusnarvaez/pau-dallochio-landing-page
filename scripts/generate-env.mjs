@@ -1,4 +1,5 @@
 // Genera src/environments/environment.prod.ts (gitignored) desde variables de entorno (BUILD_ENV en CI).
+// REVIEW=1 enciende la herramienta de revisión (marcas + mail). Solo en testing: en prod no se pasa.
 // Si el archivo ya existe (dev local) no lo pisa. Con REQUIRE_BUILD_ENV=1 (deploy) exige las keys.
 import { existsSync, writeFileSync } from 'node:fs'
 
@@ -26,6 +27,7 @@ writeFileSync(
   reviews_api_dev: 'http://localhost:3000',
   reviews_api_prod: ${v('REVIEWS_API_PROD', 'https://reviews-api.bapps.com.ar')},
   place_id: ${v('PLACE_ID', 'placeId')},
+  review: ${process.env.REVIEW === '1'},
 }
 `,
 )

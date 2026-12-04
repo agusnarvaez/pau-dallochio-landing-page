@@ -8,4 +8,5 @@ export const environment = {
   reviews_api_dev: 'http://localhost:3000',
   reviews_api_prod: 'https://reviews-api.bapps.com.ar',
   place_id: 'REPLACE_ME',
+  review: false,
 }

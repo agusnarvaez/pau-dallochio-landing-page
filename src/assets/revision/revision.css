@@ -1,0 +1,177 @@
+
+  #rv {
+    font:
+      14px/1.4 system-ui,
+      sans-serif;
+    color: #333333;
+  }
+  #rv .rv-fab {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 9998;
+    background: #b80e3b;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 12px 16px;
+    border: 0;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.5);
+    cursor: pointer;
+  }
+  #rv .rv-bar,
+  #rv .rv-panel {
+    position: fixed;
+    z-index: 10000;
+    width: min(340px, calc(100vw - 32px));
+    background: #fff;
+    padding: 14px 16px;
+    box-shadow: 0 8px 32px rgb(0 0 0 / 0.5);
+    display: grid;
+    gap: 10px;
+  }
+  #rv .rv-bar,
+  #rv .rv-panel-corner {
+    right: 16px;
+    bottom: 16px;
+    border-top: 4px solid #b80e3b;
+  }
+  #rv .rv-count,
+  #rv .rv-title {
+    margin: 0;
+  }
+  #rv .rv-title {
+    font-weight: 600;
+  }
+  #rv label {
+    display: grid;
+    gap: 4px;
+    font-weight: 600;
+  }
+  #rv input,
+  #rv textarea {
+    font: inherit;
+    font-weight: 400;
+    border: 1px solid #bbb;
+    padding: 6px 8px;
+    color: #333333;
+    background: #fff;
+  }
+  #rv .rv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  #rv .rv-actions button {
+    font: inherit;
+    padding: 8px 12px;
+    border: 1px solid #333333;
+    background: #fff;
+    color: #333333;
+    cursor: pointer;
+  }
+  #rv .rv-actions .rv-primary {
+    background: #333333;
+    color: #fff;
+  }
+  #rv .rv-actions .rv-link {
+    border-color: transparent;
+    text-decoration: underline;
+  }
+  #rv button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  #rv .rv-status {
+    margin: 0;
+    font-size: 16px;
+    min-height: 1em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #rv .rv-status:empty {
+    display: none;
+  }
+  #rv .rv-spin {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #ccc;
+    border-top-color: #333333;
+    border-radius: 50%;
+    animation: rv-spin 0.8s linear infinite;
+    flex: none;
+  }
+  @keyframes rv-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  #rv .rv-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    cursor: crosshair;
+    background: rgb(0 0 0 / 0.25);
+    touch-action: none;
+  }
+  #rv .rv-hint {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333333;
+    color: #fff;
+    font-size: 16px;
+    padding: 8px 12px;
+    pointer-events: none;
+  }
+  #rv .rv-box {
+    position: fixed;
+    border: 2px dashed #ff3b6b;
+    background: rgb(255 59 107 / 0.12);
+    pointer-events: none;
+  }
+  #rv .rv-dialog {
+    /* Centrado: el reset de Tailwind le saca el margin: auto nativo del <dialog>. */
+    margin: auto;
+    width: min(360px, calc(100vw - 32px));
+    border: 0;
+    border-top: 4px solid #b80e3b;
+    padding: 20px;
+    background: #fff;
+    color: #333333;
+    box-shadow: 0 12px 48px rgb(0 0 0 / 0.6);
+  }
+  #rv .rv-dialog::backdrop {
+    background: rgb(0 0 0 / 0.55);
+  }
+  #rv .rv-dialog form {
+    display: grid;
+    gap: 10px;
+  }
+  #rv .rv-dialog p {
+    margin: 0;
+  }
+  #rv .rv-dialog-icon {
+    font-size: 28px;
+    line-height: 1;
+    color: #b80e3b;
+  }
+
+#rv [hidden]{display:none!important}
+#rv button{min-height:44px;display:inline-flex;align-items:center;gap:8px;border-radius:6px;font:inherit;font-weight:600;cursor:pointer}
+#rv .rv-fab{right:auto;left:16px}
+#rv .rv-bar,#rv .rv-panel-corner{right:auto;left:16px}
+#rv .rv-panel,#rv .rv-bar{border-radius:6px;max-height:calc(100vh - 32px);overflow:auto}
+#rv .rv-votes{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#rv .rv-votes legend{font-weight:600;padding:0 0 8px}
+#rv .rv-votes label{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 12px;border:2px solid #9d9480;border-radius:6px;cursor:pointer}
+#rv .rv-votes input{position:absolute;opacity:0}
+#rv .rv-votes label:has(:focus-visible),#rv button:focus-visible{outline:3px solid #b80e3b;outline-offset:3px}
+#rv .rv-votes label:has([value=si]:checked){background:#b80e3b;border-color:#b80e3b;color:#fff}
+#rv .rv-votes label:has([value=no]:checked){background:#A32A1E;border-color:#A32A1E;color:#fff}
+#rv .rv-exit{position:fixed;left:16px;bottom:16px;padding:0 16px;border:0;background:#333333;color:#fff}
+#rv .rv-copy{padding:8px 12px;border:1px solid #333333;background:#fff;color:#333333}
+#rv input[name=name],#rv textarea{border-color:#9d9480;border-radius:6px;min-height:48px}
+@media (prefers-reduced-motion:reduce){#rv .rv-spin{animation-duration:3s}}
