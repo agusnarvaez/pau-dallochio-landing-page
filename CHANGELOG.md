@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/agusnarvaez/pau-dallochio-landing-page/compare/v1.4.0...v1.5.0) (2026-12-16)
+
+
+### Features
+
+* conversiones de Google Ads y formulario de tasación en Vender ([#61](https://github.com/agusnarvaez/pau-dallochio-landing-page/issues/61)) ([9080b6f](https://github.com/agusnarvaez/pau-dallochio-landing-page/commit/9080b6fbfba22f1e1ff46051986ca6d7957d2de4))
+
 ## [1.4.0](https://github.com/agusnarvaez/pau-dallochio-landing-page/compare/v1.3.1...v1.4.0) (2026-12-10)
 
 
