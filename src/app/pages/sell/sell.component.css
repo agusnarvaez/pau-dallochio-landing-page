@@ -166,3 +166,19 @@
         padding: 2.5% 20%;
     }
 }
+
+.sell-form-section{
+    scroll-margin-top: 10rem;
+}
+
+.sell-form-section app-sell-form{
+    display: block;
+    width: 100%;
+    max-width: 60rem;
+    margin-top: 1.5rem;
+}
+
+.sell-form-section a{
+    color: var(--primary-color);
+    font-weight: 600;
+}

@@ -2,6 +2,23 @@
 <html lang="es-AR">
 <head>
   <meta charset="utf-8">
+  <!-- Google Tag Manager (contenedor de la etiqueta de Google Ads de Pau). Las conversiones se arman en GTM
+       sobre los eventos del dataLayer: whatsapp_click, phone_click y form_submit. -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-K4TMVXJW');</script>
+  <script>
+    // Un solo listener para todos los links de WhatsApp y teléfono del sitio, presentes y futuros.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href');
+      if (/wa\.me|api\.whatsapp\.com/.test(href)) window.dataLayer.push({ event: 'whatsapp_click', link_url: href });
+      else if (href.indexOf('tel:') === 0) window.dataLayer.push({ event: 'phone_click', link_url: href });
+    });
+  </script>
   <title>Paula Dallochio - Martillera y Corredora Inmobiliaria Profesional</title>
   <meta name="description" content="Descubre a Paula Dallochio, Martillera y Corredora Inmobiliaria egresada de la Universidad Tecnológica Nacional. Con una amplia formación académica y vasta experiencia, ofrece un enfoque de trabajo dedicado, preventivo y proactivo en el sector inmobiliario.">
   <meta name="keywords" content="Paula Dallochio, Martillera,experiencia inmobiliaria, Universidad Tecnológica Nacional, decisión patrimonial,confianza en bienes raíces, Martillera y Corredora Inmobiliaria, Corredora Inmobiliaria, Inmobiliaria, Inmuebles, Propiedades, Venta, Alquiler, Tasaciones, Asesoramiento, Inmobiliaria Profesional, Inmobiliaria en Tandil, Inmobiliaria en Buenos Aires, Inmobiliaria en Argentina, Inmobiliaria en Mar del Plata, Inmobiliaria en Necochea, Inmobiliaria en Miramar, Inmobiliaria en Balcarce, Inmobiliaria en Olavarría, Inmobiliaria en Azul, Inmobiliaria en Rauch, Inmobiliaria en Benito Juárez, Inmobiliaria en Ayacucho, Inmobiliaria en Lobería, Inmobiliaria en San Cayetano, Inmobiliaria en Tres Arroyos, Inmobiliaria en Coronel Dorrego, Inmobiliaria en Monte Hermoso, Inmobiliaria en Bahía Blanca, Inmobiliaria en Punta Alta, Inmobiliaria en Coronel Pringles, Inmobiliaria en Coronel Suárez, Inmobiliaria en Laprida, Inmobiliaria en Gonzales Chaves, Inmobiliaria en General La Madrid, Inmobiliaria en General Lamadrid, Inmobiliaria en General Alvear, Inmobiliaria en Adolfo Gonzales Chaves">
@@ -39,6 +56,8 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 <body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4TMVXJW"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <app-root></app-root>
 </body>
 </html>

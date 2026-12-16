@@ -1,0 +1,80 @@
+<form #sellForm="ngForm" (ngSubmit)="onSubmit(sellForm)" novalidate>
+  <div class="input-container">
+    <label for="sellName">Nombre</label>
+    <input
+      id="sellName"
+      name="name"
+      type="text"
+      autocomplete="name"
+      placeholder="Tu nombre"
+      [(ngModel)]="fullName"
+      required
+    />
+  </div>
+
+  <div class="input-container">
+    <label for="sellPhone">Teléfono</label>
+    <input
+      id="sellPhone"
+      name="phone"
+      type="tel"
+      autocomplete="tel"
+      placeholder="11 1234 5678"
+      [(ngModel)]="phone"
+      required
+      pattern="[0-9 +\-]+"
+      #phoneField="ngModel"
+    />
+    @if (phoneField.errors?.['pattern'] && phoneField.touched) {
+      <small>Solo se permiten números y espacios.</small>
+    }
+  </div>
+
+  <div class="input-container">
+    <label for="sellNeighborhood">Barrio</label>
+    <input
+      id="sellNeighborhood"
+      name="neighborhood"
+      type="text"
+      placeholder="Ej.: Villa Devoto"
+      [(ngModel)]="neighborhood"
+      required
+    />
+  </div>
+
+  <div class="input-container">
+    <label for="sellPropertyType">Tipo de propiedad</label>
+    <select
+      id="sellPropertyType"
+      name="propertyType"
+      [(ngModel)]="propertyType"
+      required
+    >
+      <option value="" disabled>Elegí una opción</option>
+      @for (type of propertyTypes; track type) {
+        <option [value]="type">{{ type }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="input-container">
+    <label for="sellAlsoBuying">¿También querés comprar?</label>
+    <select
+      id="sellAlsoBuying"
+      name="alsoBuying"
+      [(ngModel)]="alsoBuying"
+      required
+    >
+      <option value="" disabled>Elegí una opción</option>
+      <option value="Sí">Sí</option>
+      <option value="No">No</option>
+      <option value="Todavía no sé">Todavía no sé</option>
+    </select>
+  </div>
+
+  <app-button
+    type="submit"
+    [disabled]="sellForm.invalid || isSubmitting"
+    [text]="isSubmitting ? 'Enviando...' : 'Quiero tasar mi propiedad'"
+  ></app-button>
+</form>

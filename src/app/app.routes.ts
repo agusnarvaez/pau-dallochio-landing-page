@@ -6,11 +6,13 @@ import { ContactComponent } from './pages/contact/contact.component'
 import { NotFoundComponent } from './pages/not-found/not-found.component'
 import { HowWeWorkComponent } from './pages/how-we-work/how-we-work.component'
 import { SellComponent } from './pages/sell/sell.component'
+import { SellThanksComponent } from './pages/sell-thanks/sell-thanks.component'
 
 export interface SeoRouteData {
   title: string
   description: string
   keywords?: string
+  noindex?: boolean
 }
 
 export const routes: Routes = [
@@ -51,6 +53,18 @@ export const routes: Routes = [
           'Asesoramiento profesional para vender tu propiedad al mejor precio, con estrategia comercial y acompañamiento personalizado.',
         keywords:
           'Venta de propiedades, vender mi casa, vender mi departamento, vender mi terreno, vender mi local comercial, asesoramiento inmobiliario',
+      } satisfies SeoRouteData,
+    },
+  },
+  {
+    // Destino del formulario de Vender: Google Ads cuenta la conversión acá. Fuera del sitemap y sin indexar.
+    path: 'vender/gracias',
+    component: SellThanksComponent,
+    data: {
+      seo: {
+        title: 'Gracias - Paula Dallochio Inmobiliaria',
+        description: 'Recibimos tus datos para tasar tu propiedad.',
+        noindex: true,
       } satisfies SeoRouteData,
     },
   },

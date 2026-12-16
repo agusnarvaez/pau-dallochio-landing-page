@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core'
 import { CommonModule } from '@angular/common'
-import { RouterOutlet } from '@angular/router'
+import { Router, RouterOutlet } from '@angular/router'
 import { HeaderComponent } from './components/header/header.component'
 import { FooterComponent } from './components/footer/footer.component'
 import { LoaderService } from './services/loader/loader.service'
@@ -25,6 +25,7 @@ export class AppComponent {
   constructor(
     private loaderService: LoaderService,
     private seoService: SeoService,
+    private router: Router,
   ) {
     this.seoService.init()
     if (environment.review) this.loadReviewTool()
@@ -40,6 +41,14 @@ export class AppComponent {
     js.src = 'assets/revision/revision.js'
     document.head.append(css, js)
   }
+  // En Vender (la landing de los anuncios) el WhatsApp ya llega como pedido de tasación.
+  whatsappHref = (): string =>
+    `https://wa.me/5491140856083?text=${encodeURIComponent(
+      this.router.url.startsWith('/vender')
+        ? 'Hola Paula, quiero tasar mi propiedad en...'
+        : 'Hola Paula! Estuve revisando tu web y me pareció importante contactarte para realizarte una consulta.',
+    )}`
+
   show = false
   title = 'pau-dallochio-landing-page'
 

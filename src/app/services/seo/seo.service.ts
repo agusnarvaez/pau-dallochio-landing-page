@@ -78,6 +78,7 @@ export class SeoService {
     }
 
     this.title.setTitle(seo.title)
+    if (seo.noindex) this.meta.updateTag({ name: 'robots', content: 'noindex, follow' })
     this.meta.updateTag({ name: 'description', content: seo.description })
     this.meta.updateTag({ property: 'og:title', content: seo.title })
     this.meta.updateTag({

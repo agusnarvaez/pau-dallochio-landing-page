@@ -8,12 +8,18 @@
                 Vender no es solo publicar un aviso: es tomar buenas decisiones en cada paso, desde la tasación hasta la firma. Te acompañamos con un enfoque preventivo y proactivo para que el proceso sea simple, transparente y sin contratiempos.
             </p>
 
-            <app-button type="secondary" text="Quiero tasar mi propiedad" link="/contacto"></app-button>
+            <app-button type="secondary" text="Quiero tasar mi propiedad" (click)="scrollToForm()"></app-button>
         </section>
         <div class="container">
             <img class="sell-image" src="../../../assets/backgrounds/sell-image.jpg" width="1600" height="1201" alt="Imagen conceptual de venta" title="Imagen conceptual de venta"/>
         </div>
     </div>
+
+    <section class="content-section sell-form-section" id="tasacion">
+        <h2>Pedí tu tasación</h2>
+        <p class="section-intro">Dejame tus datos y te contacto para coordinar. También podés llamarme al <a href="tel:+5491140856083">+54 9 11 4085-6083</a>.</p>
+        <app-sell-form></app-sell-form>
+    </section>
 
     <section class="content-section">
         <h2>Una tasación precisa, no una estimación al aire</h2>
@@ -76,6 +82,6 @@
         <h2>¿Lista, listo para vender?</h2>
         <!-- CONFIRMAR CON PAULA: si la tasación inicial es sin cargo o tiene algún costo/condición, decinoslo para sumarlo acá como reductor de fricción (ej. "tasación sin cargo"). Queda neutro porque no está confirmado en el resto del sitio. -->
         <p>Escribinos y arrancamos con tu tasación. Hagámoslo simple.</p>
-        <app-button type="secondary" text="Contactame" link="/contacto"></app-button>
+        <app-button type="secondary" text="Pedí tu tasación" (click)="scrollToForm()"></app-button>
     </section>
 </main>
