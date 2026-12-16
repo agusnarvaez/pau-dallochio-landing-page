@@ -14,6 +14,7 @@ import { Mail } from '../../../models/mail'
 import { Product } from '../../../models/product'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { ToastService } from '../../../services/toast/toast.service'
+import { trackEvent } from '../../../utils/track-event'
 
 @Component({
   selector: 'app-contact-form',
@@ -82,6 +83,7 @@ export class ContactFormComponent {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
+          trackEvent('form_submit', { form_name: 'contacto' })
           this.myForm.reset()
           this.isSubmitting = false
           this.toastService.show(

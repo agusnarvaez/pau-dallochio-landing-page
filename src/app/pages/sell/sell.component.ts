@@ -8,6 +8,7 @@ import { CommonModule } from '@angular/common'
 import { ButtonComponent } from '../../components/button/button.component'
 import { FaqItemComponent } from '../../components/faq-item/faq-item.component'
 import { SeoService } from '../../services/seo/seo.service'
+import { SellFormComponent } from '../../sections/sell/sell-form/sell-form.component'
 
 export const SELL_FAQ_ITEMS = [
   {
@@ -29,7 +30,7 @@ export const SELL_FAQ_ITEMS = [
 
 @Component({
   selector: 'app-sell',
-  imports: [CommonModule, ButtonComponent, FaqItemComponent],
+  imports: [CommonModule, ButtonComponent, FaqItemComponent, SellFormComponent],
   templateUrl: './sell.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './sell.component.css',
@@ -41,6 +42,10 @@ export class SellComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.seoService.setFaqStructuredData(SELL_FAQ_ITEMS)
+  }
+
+  scrollToForm(): void {
+    document.getElementById('tasacion')?.scrollIntoView({ behavior: 'smooth' })
   }
 
   ngOnDestroy(): void {
