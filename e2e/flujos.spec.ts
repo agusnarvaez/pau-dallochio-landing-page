@@ -3,9 +3,15 @@
 import { test, expect } from './bapps.fixture'
 
 test('home → catálogo → ficha', async ({ page, paso }) => {
+  // Sin aceptar cookies no se carga Google Tag Manager (estándar legal de bapps: banner con "Rechazar").
+  const gtm: string[] = []
+  page.on('request', (r) => { if (r.url().includes('googletagmanager.com')) gtm.push(r.url()) })
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await paso('home')
+  await page.getByRole('dialog', { name: 'Cookies' }).getByRole('button', { name: 'Rechazar' }).click()
+  await expect(page.getByRole('dialog', { name: 'Cookies' })).toBeHidden()
+  expect(gtm).toEqual([])
 
   await page.getByRole('main').getByRole('button', { name: 'Comprar' }).click()
   await expect(page).toHaveURL(/\/catalogo/)
@@ -21,6 +27,7 @@ test('home → catálogo → ficha', async ({ page, paso }) => {
 
 test('home → cómo trabajamos → contacto', async ({ page, paso }) => {
   await page.goto('/')
+  await page.getByRole('dialog', { name: 'Cookies' }).getByRole('button', { name: 'Rechazar' }).click()
   await page.getByRole('navigation').getByRole('link', { name: 'Cómo trabajamos' }).click()
   await expect(page).toHaveURL(/\/como-trabajamos$/)
   await expect(page.getByRole('heading').first()).toBeVisible()

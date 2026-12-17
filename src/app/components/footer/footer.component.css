@@ -225,3 +225,14 @@ footer a {
     width: 13rem;
   }
 }
+
+.cookies-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--light-color);
+  font: inherit;
+  font-size: 1.25rem;
+  text-decoration: underline;
+  cursor: pointer;
+}

@@ -1,0 +1,38 @@
+.cookie-banner {
+  position: fixed;
+  left: 1.6rem;
+  right: 1.6rem;
+  bottom: 1.6rem;
+  z-index: 1000;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1.6rem;
+  border-radius: var(--primary-border-radius);
+  background: var(--secondary-color);
+  color: var(--dark-color);
+  box-shadow: 0 4px 20px rgb(0 0 0 / 20%);
+  font-family: var(--primary-font);
+  font-size: var(--secondary-font-size);
+}
+
+.cookie-banner p {
+  margin: 0 0 1.2rem;
+}
+
+.actions {
+  display: flex;
+  gap: 1.2rem;
+}
+
+/* mismo tamaño y peso para Rechazar y Aceptar (estándar Bapps) */
+.btn {
+  flex: 1;
+  padding: 1rem 1.6rem;
+  border: 0;
+  border-radius: var(--secondary-border-radius);
+  background: var(--primary-color);
+  color: var(--light-color);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}

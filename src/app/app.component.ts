@@ -5,6 +5,7 @@ import { HeaderComponent } from './components/header/header.component'
 import { FooterComponent } from './components/footer/footer.component'
 import { LoaderService } from './services/loader/loader.service'
 import { ToastContainerComponent } from './components/toast-container/toast-container.component'
+import { CookieBannerComponent } from './components/cookie-banner/cookie-banner.component'
 import { SeoService } from './services/seo/seo.service'
 import { environment } from '../environments/environment'
 
@@ -19,6 +20,7 @@ import { environment } from '../environments/environment'
     HeaderComponent,
     FooterComponent,
     ToastContainerComponent,
+    CookieBannerComponent,
   ],
 })
 export class AppComponent {
