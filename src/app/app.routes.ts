@@ -7,6 +7,7 @@ import { NotFoundComponent } from './pages/not-found/not-found.component'
 import { HowWeWorkComponent } from './pages/how-we-work/how-we-work.component'
 import { SellComponent } from './pages/sell/sell.component'
 import { SellThanksComponent } from './pages/sell-thanks/sell-thanks.component'
+import { PrivacyComponent } from './pages/privacy/privacy.component'
 
 export interface SeoRouteData {
   title: string
@@ -53,6 +54,16 @@ export const routes: Routes = [
           'Asesoramiento profesional para vender tu propiedad al mejor precio, con estrategia comercial y acompañamiento personalizado.',
         keywords:
           'Venta de propiedades, vender mi casa, vender mi departamento, vender mi terreno, vender mi local comercial, asesoramiento inmobiliario',
+      } satisfies SeoRouteData,
+    },
+  },
+  {
+    path: 'privacidad',
+    component: PrivacyComponent,
+    data: {
+      seo: {
+        title: 'Política de privacidad - Paula Dallochio',
+        description: 'Qué datos junta el sitio de Paula Dallochio, para qué, quién los recibe y cómo ejercer tus derechos.',
       } satisfies SeoRouteData,
     },
   },
