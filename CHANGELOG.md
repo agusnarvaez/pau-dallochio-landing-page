@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/agusnarvaez/pau-dallochio-landing-page/compare/v1.6.0...v1.7.0) (2026-12-18)
+
+
+### Features
+
+* **errores:** los errores del navegador llegan a la Bandeja de bapps-console ([#66](https://github.com/agusnarvaez/pau-dallochio-landing-page/issues/66)) ([6ace1a7](https://github.com/agusnarvaez/pau-dallochio-landing-page/commit/6ace1a798538643aef2b4e83b10462b53987719d))
+
 ## [1.6.0](https://github.com/agusnarvaez/pau-dallochio-landing-page/compare/v1.5.0...v1.6.0) (2026-12-18)
 
 
