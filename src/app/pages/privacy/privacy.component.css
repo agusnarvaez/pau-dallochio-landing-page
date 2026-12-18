@@ -10,13 +10,20 @@ h1 {
   margin-bottom: 1.5rem;
 }
 
+/* La raíz del sitio es 10px: 1rem = 10px. */
 h2 {
-  font-size: 1.15rem;
+  font-size: 1.8rem;
+  font-weight: 600;
   margin: 1.75rem 0 0.5rem;
 }
 
 ul {
-  padding-left: 1.25rem;
+  padding-left: 2rem;
+}
+
+li {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
 }
 
 a,
@@ -36,6 +43,6 @@ a,
 
 .fecha {
   margin-top: 2.5rem;
-  font-size: 0.9rem;
+  font-size: 1.2rem;
   opacity: 0.8;
 }
