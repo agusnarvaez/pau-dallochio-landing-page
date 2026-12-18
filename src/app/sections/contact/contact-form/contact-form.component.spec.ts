@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { NgForm } from '@angular/forms'
+import { provideRouter } from '@angular/router'
 import { of, throwError } from 'rxjs'
 
 import { ContactFormComponent } from './contact-form.component'
@@ -28,6 +29,7 @@ describe('ContactFormComponent', () => {
       providers: [
         { provide: EmailService, useValue: emailServiceSpy },
         { provide: ToastService, useValue: toastServiceSpy },
+        provideRouter([]),
       ],
     }).compileComponents()
 

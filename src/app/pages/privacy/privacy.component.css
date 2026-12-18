@@ -1,0 +1,41 @@
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10rem 5% 5rem;
+  line-height: 1.6;
+}
+
+h1 {
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin: 1.75rem 0 0.5rem;
+}
+
+ul {
+  padding-left: 1.25rem;
+}
+
+a,
+.link {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.fecha {
+  margin-top: 2.5rem;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}

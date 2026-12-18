@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router'
 import {
   Component,
   DestroyRef,
@@ -18,7 +19,7 @@ import { trackEvent } from '../../../utils/track-event'
 
 @Component({
   selector: 'app-contact-form',
-  imports: [FormsModule, ButtonComponent],
+  imports: [FormsModule, ButtonComponent, RouterLink],
   templateUrl: './contact-form.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './contact-form.component.css',

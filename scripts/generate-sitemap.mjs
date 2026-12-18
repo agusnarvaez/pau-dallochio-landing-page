@@ -16,7 +16,7 @@ const PROPERTIES_PATH = resolve(
   'propiedades.json',
 )
 
-const STATIC_ROUTES = ['', 'como-trabajamos', 'vender', 'catalogo', 'contacto']
+const STATIC_ROUTES = ['', 'como-trabajamos', 'vender', 'catalogo', 'contacto', 'privacidad']
 
 function normalizeUrl(path) {
   if (!path) {

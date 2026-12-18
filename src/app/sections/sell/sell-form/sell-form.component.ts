@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router'
 import {
   Component,
   DestroyRef,
@@ -16,7 +17,7 @@ import { trackEvent } from '../../../utils/track-event'
 // Formulario corto de tasación para la landing de los anuncios: al enviarlo lleva a /vender/gracias.
 @Component({
   selector: 'app-sell-form',
-  imports: [FormsModule, ButtonComponent],
+  imports: [FormsModule, ButtonComponent, RouterLink],
   templateUrl: './sell-form.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: '../../contact/contact-form/contact-form.component.css',
