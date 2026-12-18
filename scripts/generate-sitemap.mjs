@@ -8,11 +8,13 @@ const DIST_SITEMAP_PATH = resolve(
   'browser',
   'sitemap.xml',
 )
-const ENV_PATHS = [
-  resolve('src', 'environments', 'environment.prod.ts'),
-  resolve('src', 'environments', 'environment.prod.local.ts'),
-  resolve('enviroment.prod.ts'),
-]
+// Lo escribe generate-properties.mjs justo antes (postbuild): el sitemap no vuelve a llamar a Tokko.
+const PROPERTIES_PATH = resolve(
+  'dist',
+  'pau-dallochio-landing-page',
+  'browser',
+  'propiedades.json',
+)
 
 const STATIC_ROUTES = ['', 'como-trabajamos', 'vender', 'catalogo', 'contacto']
 
@@ -39,89 +41,18 @@ function buildUrlEntry(url, lastmod, changefreq = 'weekly', priority = '0.7') {
   ].join('\n')
 }
 
-async function getTokkoKey() {
-  let envFile = ''
-
-  for (const envPath of ENV_PATHS) {
-    try {
-      envFile = await readFile(envPath, 'utf-8')
-      break
-    } catch {
-      // Intenta con la siguiente ruta.
-    }
-  }
-
-  if (!envFile) {
-    throw new Error('No se encontro archivo de environment para sitemap')
-  }
-
-  const keyMatch = envFile.match(
-    /(TOKKOBROKER_KEY|tokkobroker_key|tokkoBrokerKey):\s*'([^']+)'/,
-  )
-
-  const tokkoKey = keyMatch?.[2]
-
-  if (!tokkoKey) {
-    throw new Error(
-      'No se encontro TOKKOBROKER_KEY o tokkoBrokerKey en el environment cargado',
-    )
-  }
-
-  return tokkoKey
-}
-
 async function fetchDynamicProductRoutes() {
   try {
-    const tokkoKey = await getTokkoKey()
-
-    if (!tokkoKey || tokkoKey === 'tokkoKey') {
-      return []
-    }
-
-    const tokkoBaseQuery = {
-      current_localization_id: 0,
-      current_localization_type: 'country',
-      price_from: 0,
-      price_to: 999999999,
-      operation_types: [1, 2, 3],
-      property_types: [
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
-        21, 22, 23, 24, 25,
-      ],
-      currency: 'ANY',
-      filters: [],
-    }
-
-    const searchParams = new URLSearchParams({
-      limit: '200',
-      lang: 'es_ar',
-      key: tokkoKey,
-      data: JSON.stringify(tokkoBaseQuery),
-      order_by: '',
-      order: '',
-    })
-
-    const endpoint = `https://www.tokkobroker.com/api/v1/property/search?${searchParams.toString()}`
-    const response = await fetch(endpoint)
-
-    if (!response.ok) {
-      throw new Error(`Tokko API respondio con status ${response.status}`)
-    }
-
-    const data = await response.json()
-    const objects = Array.isArray(data?.objects) ? data.objects : []
-
-    const ids = objects
+    const properties = JSON.parse(await readFile(PROPERTIES_PATH, 'utf-8'))
+    const ids = properties
       .map((item) => item?.id)
       .filter((id) => id !== null && id !== undefined)
       .map((id) => String(id))
 
-    const uniqueIds = [...new Set(ids)]
-
-    return uniqueIds.map((id) => `catalogo/${id}`)
+    return [...new Set(ids)].map((id) => `catalogo/${id}`)
   } catch (error) {
     console.warn(
-      `[sitemap] No se pudieron obtener rutas dinamicas de Tokko: ${error.message}`,
+      `[sitemap] No se pudieron leer las propiedades: ${error.message}`,
     )
     return []
   }

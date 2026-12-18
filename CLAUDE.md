@@ -52,6 +52,10 @@ contacto.
 ## Reglas
 
 - Verificación desatendida con `npm run test:ci`; watch mode sólo para debug explícito.
+- La clave de Tokko nunca va al navegador (también da acceso a los contactos de la inmobiliaria). La usa sólo
+  `scripts/generate-properties.mjs` en `postbuild`: baja las propiedades, publica `propiedades.json` con los campos que
+  muestra el sitio y falla el build si la clave aparece en `dist/`. El front filtra y ordena ese JSON
+  (`filterTokko`). Una propiedad nueva en Tokko aparece en el sitio con el próximo deploy.
 - Las keys reales nunca en el repo: van en el `BUILD_ENV` del deploy. `environment.example.ts` se mantiene al día con
   cada campo nuevo (y `generate-env.mjs` tiene que escribirlo).
 - `postbuild` manda las URLs nuevas del sitemap a la Indexing API de Google y actualiza `scripts/indexed-urls.json`:

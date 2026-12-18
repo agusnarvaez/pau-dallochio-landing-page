@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core'
 import { BehaviorSubject } from 'rxjs'
-import { buildSanityQuery, buildTokkoQuery } from './filter-query.builder'
+import { buildSanityQuery } from './filter-query.builder'
 
 export type OperationType = 'Venta' | 'Alquiler'
 export type PropertyType = 'Departamento' | 'Casa' | 'PH'
@@ -56,10 +56,6 @@ export class FiltersService {
 
   getSanityQuery(): string {
     return buildSanityQuery(this.get())
-  }
-
-  getTokkoQuery(): string {
-    return buildTokkoQuery(this.get())
   }
 
   add(filterObj: FilterObject): void {

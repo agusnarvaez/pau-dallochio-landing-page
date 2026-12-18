@@ -14,17 +14,18 @@ import {
 } from '@angular/common/http'
 
 describe('ProductsService', () => {
+  const JSON_URL = '/propiedades.json'
   let service: ProductService
   let httpMock: HttpTestingController
   let filtersServiceSpy: jasmine.SpyObj<FiltersService>
 
   const tokkoProductMock: TokkoProduct = {
     id: '123',
-    type: { name: 'Departamento' },
+    type: { id: 2, name: 'Departamento' },
     address: 'Av Siempreviva 123',
-    branch: { address: 'Sucursal 1' },
     operations: [
       {
+        operation_id: 1,
         prices: [{ price: 100000, currency: 'USD' }],
         operation_type: 'Venta',
       },
@@ -35,18 +36,13 @@ describe('ProductsService', () => {
     semiroofed_surface: 5,
     unroofed_surface: 5,
     room_amount: 3,
-    rich_description: 'Descripcion enriquecida',
     bathroom_amount: 2,
     photos: [{ image: 'https://img.com/1.jpg' }],
     geo_lat: -34.6,
     geo_long: -58.4,
-    floors_amount: 1,
     location: { name: 'CABA' },
     parking_lot_amount: 1,
-    property_condition: 'Excelente',
     publication_title: 'Depto en venta',
-    situation: 'Disponible',
-    tags: [{ id: 1, name: 'Destacada', type: 1 }],
     description_only: 'Descripcion corta',
     description: 'Descripcion PDF',
     videos: [{ url: 'https://video.com/1' }],
@@ -76,11 +72,9 @@ describe('ProductsService', () => {
 
   beforeEach(() => {
     filtersServiceSpy = jasmine.createSpyObj<FiltersService>('FiltersService', [
-      'getTokkoQuery',
       'getSanityQuery',
       'get',
     ])
-    filtersServiceSpy.getTokkoQuery.and.returnValue('data={}')
     filtersServiceSpy.getSanityQuery.and.returnValue('*[_type == "property"]')
     filtersServiceSpy.get.and.returnValue({})
 
@@ -111,12 +105,10 @@ describe('ProductsService', () => {
     service.getAll().subscribe(() => responses.push(1))
     service.getAll().subscribe(() => responses.push(1))
 
-    const requests = httpMock.match((req) =>
-      req.url.includes('/property/search'),
-    )
+    const requests = httpMock.match((req) => req.url === JSON_URL)
     expect(requests.length).toBe(1)
 
-    requests[0].flush({ objects: [tokkoProductMock] })
+    requests[0].flush([tokkoProductMock])
     expect(responses.length).toBe(2)
 
     const stats = service.getCacheStats()
@@ -124,41 +116,44 @@ describe('ProductsService', () => {
     expect(stats.listHits).toBe(1)
   })
 
-  it('should create a new getAll request when filters change', () => {
-    filtersServiceSpy.getTokkoQuery.and.returnValues(
-      'data={"q":1}',
-      'data={"q":2}',
+  it('should filter the build JSON again, without a new request, when filters change', () => {
+    filtersServiceSpy.get.and.returnValues(
+      { operation_type: 'Venta' },
+      { operation_type: 'Alquiler' },
     )
+    const results: number[] = []
 
+    service.getAll().subscribe((products) => results.push(products.length))
+    httpMock.expectOne((req) => req.url === JSON_URL).flush([tokkoProductMock])
+
+    service.getAll().subscribe((products) => results.push(products.length))
+    httpMock.expectNone((req) => req.url === JSON_URL)
+
+    expect(results).toEqual([1, 0])
+    expect(service.getCacheStats().listMisses).toBe(2)
+  })
+
+  it('should never call the Tokko API from the browser', () => {
     service.getAll().subscribe()
-    const firstRequest = httpMock.expectOne(
-      (req) =>
-        req.url.includes('/property/search') &&
-        req.urlWithParams.includes('data={"q":1}'),
-    )
-    expect(firstRequest.request.method).toBe('GET')
-    firstRequest.flush({ objects: [tokkoProductMock] })
+    service.getById('123').subscribe()
+    httpMock.expectOne((req) => req.url === JSON_URL).flush([tokkoProductMock])
+    httpMock.expectNone((req) => req.url.includes('tokkobroker.com'))
+  })
 
-    service.getAll().subscribe()
-    const secondRequest = httpMock.expectOne(
-      (req) =>
-        req.url.includes('/property/search') &&
-        req.urlWithParams.includes('data={"q":2}'),
-    )
-    expect(secondRequest.request.method).toBe('GET')
-    secondRequest.flush({ objects: [tokkoProductMock] })
+  it('should fail getById when the property is not in the JSON', () => {
+    const errors: Error[] = []
+    service.getById('999').subscribe({ error: (error) => errors.push(error) })
+    httpMock.expectOne((req) => req.url === JSON_URL).flush([tokkoProductMock])
 
-    expect(filtersServiceSpy.getTokkoQuery).toHaveBeenCalledTimes(2)
+    expect(errors[0].message).toBe('No encontramos la propiedad')
   })
 
   it('should fetch short ids from Tokko and long ids from Sanity', () => {
     service.getById('123').subscribe((product) => {
       expect(product.id).toBe('123')
     })
-    const tokkoRequest = httpMock.expectOne((req) =>
-      req.url.includes('/property/123/'),
-    )
-    tokkoRequest.flush(tokkoProductMock)
+    const tokkoRequest = httpMock.expectOne((req) => req.url === JSON_URL)
+    tokkoRequest.flush([tokkoProductMock])
 
     const sanityId = 'abcdefghijklmnop'
     service.getById(sanityId).subscribe((product) => {
@@ -175,23 +170,17 @@ describe('ProductsService', () => {
 
   it('should invalidate by id cache and force a new request', () => {
     service.getById('123').subscribe()
-    const firstRequest = httpMock.expectOne((req) =>
-      req.url.includes('/property/123/'),
-    )
+    const firstRequest = httpMock.expectOne((req) => req.url === JSON_URL)
     expect(firstRequest.request.method).toBe('GET')
-    firstRequest.flush(tokkoProductMock)
+    firstRequest.flush([tokkoProductMock])
 
     service.getById('123').subscribe()
-    httpMock.expectNone((req) => req.url.includes('/property/123/'))
+    httpMock.expectNone((req) => req.url === JSON_URL)
 
     service.invalidateByIdCache('123')
 
     service.getById('123').subscribe()
-    const secondRequest = httpMock.expectOne((req) =>
-      req.url.includes('/property/123/'),
-    )
-    expect(secondRequest.request.method).toBe('GET')
-    secondRequest.flush(tokkoProductMock)
+    httpMock.expectNone((req) => req.url === JSON_URL)
 
     const stats = service.getCacheStats()
     expect(stats.byIdMisses).toBe(2)
@@ -200,10 +189,8 @@ describe('ProductsService', () => {
 
   it('should reset cache stats counters', () => {
     service.getAll().subscribe()
-    const request = httpMock.expectOne((req) =>
-      req.url.includes('/property/search'),
-    )
-    request.flush({ objects: [tokkoProductMock] })
+    const request = httpMock.expectOne((req) => req.url === JSON_URL)
+    request.flush([tokkoProductMock])
 
     const statsBeforeReset = service.getCacheStats()
     expect(statsBeforeReset.listMisses).toBeGreaterThan(0)
@@ -226,9 +213,7 @@ describe('ProductsService', () => {
       error: (error) => errors.push(error),
     })
 
-    const firstRequest = httpMock.expectOne((req) =>
-      req.url.includes('/property/search'),
-    )
+    const firstRequest = httpMock.expectOne((req) => req.url === JSON_URL)
     firstRequest.flush(
       { message: 'Boom' },
       { status: 500, statusText: 'Server Error' },
@@ -238,10 +223,8 @@ describe('ProductsService', () => {
       error: (error) => errors.push(error),
     })
 
-    const secondRequest = httpMock.expectOne((req) =>
-      req.url.includes('/property/search'),
-    )
-    secondRequest.flush({ objects: [tokkoProductMock] })
+    const secondRequest = httpMock.expectOne((req) => req.url === JSON_URL)
+    secondRequest.flush([tokkoProductMock])
 
     expect(errors.length).toBe(1)
     expect(errors[0].message).toContain('Http failure response')
@@ -257,19 +240,15 @@ describe('ProductsService', () => {
       error: (error) => errors.push(error),
     })
 
-    const firstRequest = httpMock.expectOne((req) =>
-      req.url.includes('/property/123/'),
-    )
+    const firstRequest = httpMock.expectOne((req) => req.url === JSON_URL)
     firstRequest.flush(
       { message: 'Boom' },
       { status: 500, statusText: 'Server Error' },
     )
 
     service.getById('123').subscribe()
-    const secondRequest = httpMock.expectOne((req) =>
-      req.url.includes('/property/123/'),
-    )
-    secondRequest.flush(tokkoProductMock)
+    const secondRequest = httpMock.expectOne((req) => req.url === JSON_URL)
+    secondRequest.flush([tokkoProductMock])
 
     expect(errors.length).toBe(1)
     expect(errors[0].message).toContain('Http failure response')

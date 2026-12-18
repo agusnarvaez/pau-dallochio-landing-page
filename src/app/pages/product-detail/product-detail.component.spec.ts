@@ -97,7 +97,10 @@ describe('ProductDetailComponent', () => {
     expect(loaderServiceSpy.showLoading).toHaveBeenCalled()
     expect(component.product).toEqual(product)
     expect(seoServiceSpy.setProductPageSeo).toHaveBeenCalledWith(product)
-    expect(loaderServiceSpy.hideLoading).toHaveBeenCalled()
+    // getById sincrónico (ficha en caché): el loader tiene que cerrarse después de abrirse.
+    expect(loaderServiceSpy.showLoading).toHaveBeenCalledBefore(
+      loaderServiceSpy.hideLoading,
+    )
   }))
 
   it('should clear product seo and hide loader on load error', fakeAsync(() => {
@@ -112,7 +115,9 @@ describe('ProductDetailComponent', () => {
     expect(loaderServiceSpy.showLoading).toHaveBeenCalled()
     expect(component.product).toBeUndefined()
     expect(seoServiceSpy.setProductNotFoundSeo).toHaveBeenCalled()
-    expect(loaderServiceSpy.hideLoading).toHaveBeenCalled()
+    expect(loaderServiceSpy.showLoading).toHaveBeenCalledBefore(
+      loaderServiceSpy.hideLoading,
+    )
   }))
 
   it('should clear seo structured data on destroy', () => {
