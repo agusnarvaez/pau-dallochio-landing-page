@@ -9,4 +9,6 @@ export const environment = {
   reviews_api_prod: 'http://localhost:3000',
   place_id: 'ChIJDSkd2Gy1vJUR1sa9XmBZbUE',
   review: false,
+  sentry_dsn: '',
+  sentry_env: 'dev',
 }
