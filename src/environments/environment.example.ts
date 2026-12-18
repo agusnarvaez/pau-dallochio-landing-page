@@ -8,4 +8,6 @@ export const environment = {
   reviews_api_prod: 'https://reviews-api.bapps.com.ar',
   place_id: 'REPLACE_ME',
   review: false,
+  sentry_dsn: '',
+  sentry_env: 'dev',
 }

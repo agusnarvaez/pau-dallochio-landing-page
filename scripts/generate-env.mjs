@@ -28,6 +28,8 @@ writeFileSync(
   reviews_api_prod: ${v('REVIEWS_API_PROD', 'https://reviews-api.bapps.com.ar')},
   place_id: ${v('PLACE_ID', 'placeId')},
   review: ${process.env.REVIEW === '1'},
+  sentry_dsn: ${v('SENTRY_DSN', '')},
+  sentry_env: ${v('SENTRY_ENV', 'prod')},
 }
 `,
 )
