@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.1](https://github.com/agusnarvaez/pau-dallochio-landing-page/compare/v1.7.0...v1.7.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **seguridad:** la clave de Tokko deja de viajar al navegador ([#65](https://github.com/agusnarvaez/pau-dallochio-landing-page/issues/65)) ([22867a8](https://github.com/agusnarvaez/pau-dallochio-landing-page/commit/22867a800999170c6a60fce0c2c46b1d7978fd15))
+
 ## [1.7.0](https://github.com/agusnarvaez/pau-dallochio-landing-page/compare/v1.6.0...v1.7.0) (2026-12-18)
 
 
