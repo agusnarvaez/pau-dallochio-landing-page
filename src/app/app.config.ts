@@ -1,4 +1,5 @@
-import { ApplicationConfig } from '@angular/core'
+import { ApplicationConfig, ErrorHandler } from '@angular/core'
+import { ErroresHandler } from './services/errores/errores'
 import { provideRouter, withInMemoryScrolling } from '@angular/router'
 
 import { routes } from './app.routes'
@@ -18,5 +19,6 @@ export const appConfig: ApplicationConfig = {
       }),
     ),
     provideHttpClient(withXhr(), withJsonpSupport()),
+    { provide: ErrorHandler, useClass: ErroresHandler },
   ],
 }
