@@ -1,0 +1,11 @@
+@if (open()) {
+  <div class="cookie-banner" role="dialog" aria-label="Cookies" aria-live="polite">
+    <p>
+      Usamos cookies de Google para medir las visitas y los anuncios. Solo se activan si las aceptás.
+    </p>
+    <div class="actions">
+      <button type="button" class="btn" (click)="choose('denied')">Rechazar</button>
+      <button type="button" class="btn" (click)="choose('granted')">Aceptar</button>
+    </div>
+  </div>
+}

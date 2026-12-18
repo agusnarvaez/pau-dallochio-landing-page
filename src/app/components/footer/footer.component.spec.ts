@@ -3,6 +3,7 @@ import { Router } from '@angular/router'
 import { ScrollService } from '../../services/scroll/scroll.service'
 
 import { FooterComponent } from './footer.component'
+import { cookiesOpen } from '../cookie-banner/cookie-banner.component'
 
 describe('FooterComponent', () => {
   let component: FooterComponent
@@ -45,5 +46,12 @@ describe('FooterComponent', () => {
     expect(
       scrollServiceSpy.scrollToTopAfterNextNavigation,
     ).toHaveBeenCalledWith(routerStub)
+  })
+
+  it('openCookies reabre el banner de cookies', () => {
+    cookiesOpen.set(false)
+    component.openCookies()
+    expect(cookiesOpen()).toBeTrue()
+    cookiesOpen.set(false)
   })
 })
