@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/agusnarvaez/pau-dallochio-landing-page/compare/v1.5.0...v1.6.0) (2026-12-18)
+
+
+### Features
+
+* **cookies:** banner de consentimiento y GTM en Consent Mode v2 ([#63](https://github.com/agusnarvaez/pau-dallochio-landing-page/issues/63)) ([8cc5130](https://github.com/agusnarvaez/pau-dallochio-landing-page/commit/8cc51304b9db7b0d8504ea6f7905a510c988c887))
+
 ## [1.5.0](https://github.com/agusnarvaez/pau-dallochio-landing-page/compare/v1.4.0...v1.5.0) (2026-12-16)
 
 
