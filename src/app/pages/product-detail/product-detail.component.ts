@@ -63,12 +63,13 @@ export class ProductDetailComponent {
         next: (product: Product) => {
           this.product = product
           this.seoService.setProductPageSeo(product)
-          this.loaderService.hideLoading()
+          // En microtask, igual que showLoading: si la ficha sale del caché (sincrónico) el orden se mantiene.
+          queueMicrotask(() => this.loaderService.hideLoading())
         },
         error: () => {
           this.product = undefined
           this.seoService.setProductNotFoundSeo()
-          this.loaderService.hideLoading()
+          queueMicrotask(() => this.loaderService.hideLoading())
         },
       })
   }

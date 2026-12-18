@@ -83,45 +83,36 @@ export class Product {
   }
 }
 
+// Lo que publica scripts/generate-properties.mjs en propiedades.json (un recorte del objeto de Tokko).
 export interface TokkoProduct {
   id: string
-  type: { name: string }
+  type: { id: number; name: string }
   address: string
-  branch: { address: string }
-  operations: [
-    {
-      prices: [{ price: number; currency: string }]
-      operation_type: string
-    },
-  ]
+  location: { name: string }
+  operations: {
+    operation_id: number
+    operation_type: string
+    prices: { price: number; currency: string }[]
+  }[]
   total_surface: number
   roofed_surface: number
   surface: number
   semiroofed_surface: number
   unroofed_surface: number
   room_amount: number
-  rich_description: string
   bathroom_amount: number
+  parking_lot_amount: number
   photos: { image: string }[]
+  videos: { url: string }[]
   geo_lat: number
   geo_long: number
-  floors_amount: number
-  location: { name: string }
-  parking_lot_amount: number
-  property_condition: string
   publication_title: string
-  situation: string
-  tags: [
-    {
-      id: number
-      name: string
-      type: number
-    },
-  ]
   description_only: string
   description: string
-  videos: { url: string }[]
   expenses: number
+  created_at?: string
+  age?: number
+  is_starred_on_web?: boolean
 }
 export interface SanityProduct {
   area: number

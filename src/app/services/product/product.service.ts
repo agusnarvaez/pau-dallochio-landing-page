@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core'
-import { FiltersService } from '../filters/filters.service'
+import { Filters, FiltersService } from '../filters/filters.service'
+import { filterTokko } from '../filters/filter-query.builder'
 import {
   Observable,
   catchError,
@@ -12,9 +13,6 @@ import { Product, SanityProduct, TokkoProduct } from '../../models/product'
 import { HttpClient } from '@angular/common/http'
 import { environment } from '../../../environments/environment'
 
-interface TokkoResponse {
-  objects: TokkoProduct[]
-}
 interface SanityResponse {
   result: SanityProduct[]
 }
@@ -42,6 +40,19 @@ export class ProductService {
   }
 
   filtersService: FiltersService
+
+  // Las propiedades de Tokko las publica el build en /propiedades.json (scripts/generate-properties.mjs): la clave de
+  // Tokko no viaja al navegador. Se baja una vez; si falla, el próximo pedido lo reintenta.
+  private readonly tokko$ = this.http
+    .get<TokkoProduct[]>('/propiedades.json')
+    .pipe(
+      catchError((error) =>
+        throwError(() =>
+          this.toAppError(error, 'No pudimos cargar las propiedades'),
+        ),
+      ),
+      shareReplay(1),
+    )
 
   constructor(
     filters: FiltersService,
@@ -107,8 +118,8 @@ export class ProductService {
   }
 
   getAll(): Observable<Product[]> {
-    const tokkoQuery = this.filtersService.getTokkoQuery()
-    const cacheKey = `tokko:${tokkoQuery}`
+    const filters = this.filtersService.get()
+    const cacheKey = `tokko:${JSON.stringify(filters)}`
     const cachedRequest = this.productsListCache.get(cacheKey)
 
     if (cachedRequest) {
@@ -119,7 +130,7 @@ export class ProductService {
     this.cacheStats.listMisses += 1
 
     const request$ = forkJoin({
-      tokko: this.getAllFromTokko(tokkoQuery),
+      tokko: this.getAllFromTokko(filters),
       // TODO: Agregar peticiones de Sanity cuando Pau agregue propiedades
       /* sanity: this.getAllFromSanity() */
     }).pipe(
@@ -147,22 +158,12 @@ export class ProductService {
     return request$
   }
 
-  private getAllFromTokko(tokkoQuery: string): Observable<Product[]> {
-    return this.http
-      .get<TokkoResponse>(
-        `https://www.tokkobroker.com/api/v1/property/search?limit=50&lang=es_ar&key=${environment.TOKKOBROKER_KEY}&${tokkoQuery}`,
-      )
-      .pipe(
-        catchError((error) => {
-          return throwError(() =>
-            this.toAppError(error, 'No pudimos consultar Tokko Broker'),
-          )
-        }),
-        map((response) => {
-          // Aquí puedes hacer alguna transformación de los datos si es necesario.
-          return response.objects.map((p) => new Product().fromTokko(p))
-        }),
-      )
+  private getAllFromTokko(filters: Filters): Observable<Product[]> {
+    return this.tokko$.pipe(
+      map((products) =>
+        filterTokko(products, filters).map((p) => new Product().fromTokko(p)),
+      ),
+    )
   }
 
   private getAllFromSanity(): Observable<Product[]> {
@@ -229,24 +230,13 @@ export class ProductService {
   }
 
   private getTokkoProductById(id: string): Observable<Product> {
-    return this.http
-      .get<TokkoProduct>(
-        `https://www.tokkobroker.com/api/v1/property/${id}/?lang=es_ar&key=${environment.TOKKOBROKER_KEY}`,
-      )
-      .pipe(
-        catchError((error) => {
-          return throwError(() =>
-            this.toAppError(
-              error,
-              'No pudimos cargar el detalle desde Tokko Broker',
-            ),
-          )
-        }),
-        map((response) => {
-          // Aquí puedes hacer alguna transformación de los datos si es necesario.
-          return new Product().fromTokko(response)
-        }),
-      )
+    return this.tokko$.pipe(
+      map((products) => {
+        const product = products.find((p) => String(p.id) === id)
+        if (!product) throw new Error('No encontramos la propiedad')
+        return new Product().fromTokko(product)
+      }),
+    )
   }
 
   private getSanityProductById(id: string): Observable<Product> {
