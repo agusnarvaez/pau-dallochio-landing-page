@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.8.0](https://github.com/agusnarvaez/pau-dallochio-landing-page/compare/v1.7.1...v1.8.0) (2026-12-21)
+
+
+### Features
+
+* **privacidad:** política de privacidad y aviso debajo de los formularios ([#69](https://github.com/agusnarvaez/pau-dallochio-landing-page/issues/69)) ([30a9776](https://github.com/agusnarvaez/pau-dallochio-landing-page/commit/30a97768fe1982e60c907bfaca4a28902d4042df))
+
+
+### Bug Fixes
+
+* **privacidad:** tamaños de letra (la raíz del sitio es 10px) ([#71](https://github.com/agusnarvaez/pau-dallochio-landing-page/issues/71)) ([656ee31](https://github.com/agusnarvaez/pau-dallochio-landing-page/commit/656ee31eee0562dbeb5aa49213a94817150ee98d))
+* **privacidad:** texto pedido por Paula (por qué los pedimos) ([#73](https://github.com/agusnarvaez/pau-dallochio-landing-page/issues/73)) ([b5ecdc0](https://github.com/agusnarvaez/pau-dallochio-landing-page/commit/b5ecdc0cf41793385c22fe5559bf2a8434094325))
+
 ## [1.7.1](https://github.com/agusnarvaez/pau-dallochio-landing-page/compare/v1.7.0...v1.7.1) (2026-12-18)
 
 
