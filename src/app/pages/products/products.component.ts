@@ -15,11 +15,14 @@ import { ButtonComponent } from '../../components/button/button.component'
 import { LoaderService } from '../../services/loader/loader.service'
 import {
   EMPTY,
+  Subject,
   catchError,
-  debounceTime,
   distinctUntilChanged,
   finalize,
   map,
+  merge,
+  switchMap,
+  timer,
 } from 'rxjs'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { SeoService } from '../../services/seo/seo.service'
@@ -43,6 +46,7 @@ export class ProductsComponent {
   hasLoadError = false
   isLoading = false
   private destroyRef = inject(DestroyRef)
+  private readonly retry$ = new Subject<void>()
 
   constructor(
     private productService: ProductService,
@@ -82,29 +86,7 @@ export class ProductsComponent {
   }
 
   updateProductsList() {
-    this.hasLoadError = false
-    this.isLoading = true
-    this.loaderService.showLoading()
-    this.productService
-      .getAll()
-      .pipe(
-        takeUntilDestroyed(this.destroyRef),
-        catchError(() => {
-          this.hasLoadError = true
-          this.list = []
-          this.seoService.clearCatalogStructuredData()
-          this.seoService.clearBreadcrumbStructuredData()
-          return EMPTY
-        }),
-        finalize(() => {
-          this.isLoading = false
-          this.loaderService.hideLoading()
-        }),
-      )
-      .subscribe((products) => {
-        this.list = products
-        this.seoService.setCatalogStructuredData(products)
-      })
+    this.retry$.next()
   }
 
   propertiesAmount = () => this.list.length
@@ -122,15 +104,39 @@ export class ProductsComponent {
   }
 
   ngOnInit() {
-    this.productService.filtersService.filters$
-      .pipe(
-        debounceTime(250),
+    merge(
+      this.productService.filtersService.filters$.pipe(
         map((filters) => JSON.stringify(filters)),
         distinctUntilChanged(),
+        map(() => 250),
+      ),
+      this.retry$.pipe(map(() => 0)),
+    )
+      .pipe(
+        switchMap((delay) => {
+          this.hasLoadError = false
+          this.isLoading = true
+          this.loaderService.showLoading()
+          return timer(delay).pipe(
+            switchMap(() => this.productService.getAll()),
+            catchError(() => {
+              this.hasLoadError = true
+              this.list = []
+              this.seoService.clearCatalogStructuredData()
+              this.seoService.clearBreadcrumbStructuredData()
+              return EMPTY
+            }),
+            finalize(() => {
+              this.isLoading = false
+              this.loaderService.hideLoading()
+            }),
+          )
+        }),
         takeUntilDestroyed(this.destroyRef),
       )
-      .subscribe(() => {
-        this.updateProductsList()
+      .subscribe((products) => {
+        this.list = products
+        this.seoService.setCatalogStructuredData(products)
       })
   }
 
