@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing'
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing'
 import { Subject, of, throwError } from 'rxjs'
 import { ProductService } from '../../services/product/product.service'
 import { LoaderService } from '../../services/loader/loader.service'
@@ -123,6 +123,31 @@ describe('ProductsComponent', () => {
       done()
     }, 300)
   })
+
+  it('keeps the latest results and loading state when searches finish out of order', fakeAsync(() => {
+    const first$ = new Subject<never[]>()
+    const second$ = new Subject<never[]>()
+    const latest = [{ id: 'latest' }] as never[]
+    productServiceSpy.getAll.and.returnValues(first$, second$)
+
+    fixture.detectChanges()
+    filtersChanges$.next({ operation_type: 'Venta' })
+    tick(250)
+    filtersChanges$.next({ operation_type: 'Alquiler' })
+    expect(component.isLoading).toBeTrue()
+    first$.next([{ id: 'old' }] as never[])
+    first$.complete()
+    expect(component.list).toEqual([])
+    expect(component.isLoading).toBeTrue()
+    tick(250)
+    second$.next(latest)
+    second$.complete()
+    expect(component.list).toEqual(latest)
+    expect(component.isLoading).toBeFalse()
+    expect(seoServiceSpy.setCatalogStructuredData).toHaveBeenCalledOnceWith(
+      latest,
+    )
+  }))
 
   it('should clear all filters', () => {
     const clearSpy = (
