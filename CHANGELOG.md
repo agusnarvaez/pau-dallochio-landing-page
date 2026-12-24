@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.1](https://github.com/agusnarvaez/pau-dallochio-landing-page/compare/v1.8.0...v1.8.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* Evitar que una búsqueda anterior reemplace los filtros nuevos (C-0163) ([#75](https://github.com/agusnarvaez/pau-dallochio-landing-page/issues/75)) ([d8eb224](https://github.com/agusnarvaez/pau-dallochio-landing-page/commit/d8eb224a4dcf890b59b80cf5a8f2c25ba4fae8a8))
+
 ## [1.8.0](https://github.com/agusnarvaez/pau-dallochio-landing-page/compare/v1.7.1...v1.8.0) (2026-12-21)
 
 
