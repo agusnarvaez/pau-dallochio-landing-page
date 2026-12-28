@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { Router } from '@angular/router'
-import { ProductService } from '../../../services/product/product.service'
+import { FiltersService } from '../../../services/filters/filters.service'
 import { ScrollService } from '../../../services/scroll/scroll.service'
 
 import { HomeBannerComponent } from './home-banner.component'
@@ -9,31 +9,18 @@ describe('HomeBannerComponent', () => {
   let component: HomeBannerComponent
   let fixture: ComponentFixture<HomeBannerComponent>
   let routerStub: jasmine.SpyObj<Router>
-  let productServiceStub: ProductService
   let scrollServiceSpy: jasmine.SpyObj<ScrollService>
-  let filtersServiceStub: {
-    isActive: jasmine.Spy
-    toggle: jasmine.Spy
-  }
 
   beforeEach(async () => {
     routerStub = jasmine.createSpyObj<Router>('Router', ['navigate'])
     scrollServiceSpy = jasmine.createSpyObj<ScrollService>('ScrollService', [
       'scrollToTopAfterNextNavigation',
     ])
-    filtersServiceStub = {
-      isActive: jasmine.createSpy('isActive').and.returnValue(false),
-      toggle: jasmine.createSpy('toggle'),
-    }
-    productServiceStub = {
-      filtersService: filtersServiceStub,
-    } as unknown as ProductService
 
     await TestBed.configureTestingModule({
       imports: [HomeBannerComponent],
       providers: [
         { provide: Router, useValue: routerStub },
-        { provide: ProductService, useValue: productServiceStub },
         { provide: ScrollService, useValue: scrollServiceSpy },
       ],
     }).compileComponents()
@@ -50,32 +37,8 @@ describe('HomeBannerComponent', () => {
     expect(component).toBeTruthy()
   })
 
-  it('should check if operation filter is active', () => {
-    filtersServiceStub.isActive.and.returnValue(true)
-
-    const isActive = component.isFilterActive('Alquiler')
-
-    expect(isActive).toBeTrue()
-    expect(filtersServiceStub.isActive).toHaveBeenCalledWith(
-      'operation_type',
-      'Alquiler',
-    )
-  })
-
-  it('should toggle selected filter', () => {
-    component.toggleFilter({
-      name: 'operation_type',
-      value: 'Venta',
-    })
-
-    expect(filtersServiceStub.toggle).toHaveBeenCalledWith({
-      name: 'operation_type',
-      value: 'Venta',
-    })
-  })
-
   it('should navigate to catalog and request scroll reset', () => {
-    component.searchProducts()
+    component.searchProducts('Venta')
 
     expect(
       scrollServiceSpy.scrollToTopAfterNextNavigation,
@@ -83,14 +46,14 @@ describe('HomeBannerComponent', () => {
     expect(routerStub.navigate).toHaveBeenCalledWith(['/catalogo'])
   })
 
-  it('should update local active flags in ngInInit method', () => {
-    spyOn(component, 'isFilterActive').and.callFake(
-      (filterName: string) => filterName === 'Alquiler',
-    )
+  it('repetir la búsqueda desde el inicio no apaga el filtro', () => {
+    const filters = TestBed.inject(FiltersService)
 
-    component.ngInInit()
+    component.searchProducts('Venta')
+    component.searchProducts('Venta')
+    expect(filters.get().operation_type).toBe('Venta')
 
-    expect(component.isRentFilterActive).toBeTrue()
-    expect(component.isSellFilterActive).toBeFalse()
+    component.searchProducts('Alquiler')
+    expect(filters.get().operation_type).toBe('Alquiler')
   })
 })

@@ -10,7 +10,8 @@
         <h1>No se encontraron propiedades para {{ typeOfOperation() }}</h1>
       } @else {
         <h1>
-          <span class="bold">{{ propertiesAmount() }}</span> opciones para
+          <span class="bold">{{ propertiesAmount() }}</span>
+          {{ propertiesAmount() === 1 ? 'opción' : 'opciones' }} para
           {{ typeOfOperation() }}
         </h1>
         @if (hasActiveFilters()) {

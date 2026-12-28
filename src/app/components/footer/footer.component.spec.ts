@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { Router } from '@angular/router'
+import { FiltersService } from '../../services/filters/filters.service'
 import { ScrollService } from '../../services/scroll/scroll.service'
 
 import { FooterComponent } from './footer.component'
@@ -46,6 +47,16 @@ describe('FooterComponent', () => {
     expect(
       scrollServiceSpy.scrollToTopAfterNextNavigation,
     ).toHaveBeenCalledWith(routerStub)
+  })
+
+  it('Comprar y Alquilar abren el catálogo con su filtro', () => {
+    const filters = TestBed.inject(FiltersService)
+
+    component.goToCatalog('Venta')
+    expect(filters.get().operation_type).toBe('Venta')
+
+    component.goToCatalog('Alquiler')
+    expect(filters.get().operation_type).toBe('Alquiler')
   })
 
   it('openCookies reabre el banner de cookies', () => {

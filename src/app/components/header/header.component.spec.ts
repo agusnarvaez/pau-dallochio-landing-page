@@ -45,6 +45,18 @@ describe('HeaderComponent', () => {
     expect(component.showHeader).toBe(!initialShowHeader)
   })
 
+  it('Escape cierra el menú y devuelve el foco al botón', () => {
+    const button = jasmine.createSpyObj<HTMLElement>('button', ['focus'])
+
+    component.closeOnEscape(button)
+    expect(button.focus).not.toHaveBeenCalled()
+
+    component.showHeader = true
+    component.closeOnEscape(button)
+    expect(component.showHeader).toBeFalse()
+    expect(button.focus).toHaveBeenCalled()
+  })
+
   it('should close menu and delegate scroll behavior on navigation', () => {
     component.showHeader = true
 

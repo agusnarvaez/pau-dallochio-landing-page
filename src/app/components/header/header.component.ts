@@ -22,6 +22,12 @@ export class HeaderComponent {
     this.showHeader = !this.showHeader
   }
 
+  closeOnEscape(menuButton: HTMLElement): void {
+    if (!this.showHeader) return
+    this.showHeader = false
+    menuButton.focus()
+  }
+
   navigateAndScrollTop(): void {
     this.showHeader = false
     this.scrollService.scrollToTopAfterNextNavigation(this.router)
