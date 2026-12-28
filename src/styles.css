@@ -233,8 +233,8 @@ a.whatsapp-button:hover i {
 .separator h2 {
   color: var(--tertiary-color-darker);
   background-color: var(--secondary-color);
-  font-size: 1rem;
-  line-height: 1.5rem;
+  font-size: 1.2rem;
+  line-height: 1.6rem;
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -329,7 +329,7 @@ a.whatsapp-button:hover i {
     height: 40px !important;
   }
 
-  app-header .header-button div,
+  app-header .header-button span,
   app-header .header-button::after,
   app-header .header-button::before {
     height: 5px !important;
@@ -415,13 +415,14 @@ a.whatsapp-button:hover i {
   }
 
   app-header nav {
+    visibility: visible !important;
     right: 0 !important;
     top: 0 !important;
     position: relative !important;
     background: none !important;
     box-shadow: none !important;
     backdrop-filter: none !important;
-    width: 60% !important;
+    width: auto !important;
     height: 100% !important;
     align-items: center !important;
   }
@@ -445,6 +446,7 @@ a.whatsapp-button:hover i {
 
   app-header ul li a {
     font-size: 2rem !important;
+    white-space: nowrap;
     color: var(--tertiary-color-darker) !important;
     padding: 0 !important;
   }

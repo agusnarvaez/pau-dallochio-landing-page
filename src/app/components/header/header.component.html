@@ -1,20 +1,28 @@
-<header [ngClass]="showHeader ? 'show' : ''">
+<header
+  [ngClass]="showHeader ? 'show' : ''"
+  (keydown.escape)="closeOnEscape(menuButton)"
+>
   <a class="header-logo" [routerLink]="['']" (click)="navigateAndScrollTop()">
     <img
       src="../../../assets/logos/logo-header.png"
       width="500"
       height="234"
-      alt="logo-paula-dallochio"
+      alt="Paula Dallochio, inicio"
     />
   </a>
-  <div
+  <button
+    #menuButton
+    type="button"
     class="header-button"
     [ngClass]="showHeader ? 'show' : ''"
+    [attr.aria-label]="showHeader ? 'Cerrar menú' : 'Abrir menú'"
+    [attr.aria-expanded]="showHeader"
+    aria-controls="menu"
     (click)="toggleHeader()"
   >
-    <div></div>
-  </div>
-  <nav [ngClass]="showHeader ? 'show' : ''">
+    <span></span>
+  </button>
+  <nav id="menu" [ngClass]="showHeader ? 'show' : ''">
     <ul>
       <li>
         <a
@@ -23,6 +31,22 @@
           [routerLinkActiveOptions]="{ exact: true }"
           (click)="navigateAndScrollTop()"
           >Inicio</a
+        >
+      </li>
+      <li>
+        <a
+          [routerLink]="['catalogo']"
+          [routerLinkActive]="['active']"
+          (click)="navigateAndScrollTop()"
+          >Propiedades</a
+        >
+      </li>
+      <li>
+        <a
+          [routerLink]="['vender']"
+          [routerLinkActive]="['active']"
+          (click)="navigateAndScrollTop()"
+          >Vender</a
         >
       </li>
       <li>

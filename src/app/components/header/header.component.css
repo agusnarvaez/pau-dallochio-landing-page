@@ -32,9 +32,12 @@ header.show {
   width: 40px;
   height: 30px;
   position: relative;
+  border: none;
+  background: none;
+  cursor: pointer;
 }
 
-.header-button div,
+.header-button span,
 .header-button::after,
 .header-button::before {
   width: 100%;
@@ -57,7 +60,7 @@ header.show {
   content: '';
   top: 100%;
 }
-.header-button.show div {
+.header-button.show span {
   opacity: 0;
 }
 
@@ -77,6 +80,8 @@ nav {
   position: absolute;
   top: 10vh;
   right: -100%;
+  /* Cerrado no recibe foco ni lo leen los lectores de pantalla. */
+  visibility: hidden;
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -101,6 +106,7 @@ ul {
 }
 nav.show {
   right: 0;
+  visibility: visible;
 }
 
 ul li {

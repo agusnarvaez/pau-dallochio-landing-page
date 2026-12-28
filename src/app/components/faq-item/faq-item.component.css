@@ -1,27 +1,31 @@
 .faq-item{
     width: 100%;
-    display: flex;
     padding: 2% 7%;
-    flex-wrap: wrap;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: stretch;
-    overflow: hidden;
     border: 1px solid rgba(157, 148, 128, 0.45);
     border-radius: 0.3rem;
-    cursor: pointer;
     transition: all 0.5s ease-in-out;
 }
 
+.faq-item summary{
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    list-style: none;
+    cursor: pointer;
+}
+.faq-item summary::-webkit-details-marker{
+    display: none;
+}
+
 .faq-item:hover,
-.faq-item.show{
+.faq-item[open]{
     border-color: var(--primary-color);
 }
 
 
 .faq-item h3{
-    font-size: 1.3rem;
-    line-height: 1.5rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
     font-weight: 600;
     color: var(--primary-color);
     width: 90%;
@@ -48,26 +52,19 @@
 .faq-item div::after{
     transform: rotate(90deg);
 }
-.faq-item.show div::before{
+.faq-item[open] div::before{
     transform: rotate(45deg);
 }
-.faq-item.show div::after{
+.faq-item[open] div::after{
     transform: rotate(135deg);
 }
 .faq-item p,
 .faq-item p a{
-    font-size: 1rem;
-    line-height: 1.5rem;
+    font-size: 1.4rem;
+    line-height: 2rem;
     color: var(--dark-color);
     font-weight: 400;
-    overflow: hidden;
-    max-height: 0;
     width: 100%;
-    transition: max-height 0.3s ease-in-out;
-}
-
-.faq-item.show p{
-    max-height: 500px;
 }
 
 @media (min-width: 530px) {

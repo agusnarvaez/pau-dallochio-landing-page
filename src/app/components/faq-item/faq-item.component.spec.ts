@@ -20,4 +20,13 @@ describe('FaqItemComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy()
   })
+
+  it('la respuesta arranca cerrada y se abre desde la pregunta', () => {
+    const details: HTMLDetailsElement =
+      fixture.nativeElement.querySelector('details')
+    expect(details.open).toBeFalse()
+
+    details.querySelector('summary')?.click()
+    expect(details.open).toBeTrue()
+  })
 })

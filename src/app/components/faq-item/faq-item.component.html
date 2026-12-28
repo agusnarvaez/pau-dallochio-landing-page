@@ -1,5 +1,7 @@
-<div (click)="toggleAnswer()" class="faq-item" [ngClass]="{'show': showAnswer}">
-    <h3>{{question}}</h3>
-    <div ></div>
+<details class="faq-item">
+    <summary>
+        <h3>{{question}}</h3>
+        <div></div>
+    </summary>
     <p [innerHTML]="answer"></p>
-</div>
+</details>
