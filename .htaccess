@@ -1,6 +1,5 @@
 # Paula Dallochio — reglas de servidor (Hostinger/LiteSpeed/Apache)
-# Subir manualmente a la raíz del hosting junto con el contenido de dist/pau-dallochio-landing-page/browser
-# No se puede versionar/deployar desde este repo: no hay paso de deploy en CI.
+# Angular copia este archivo a la raíz del build publicado.
 
 RewriteEngine On
 
@@ -19,7 +18,8 @@ ErrorDocument 404 /index.html
 
 # Headers de seguridad
 <IfModule mod_headers.c>
-  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://maps.googleapis.com https://maps.gstatic.com https://kit.fontawesome.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://kit.fontawesome.com https://ka-f.fontawesome.com; font-src 'self' https://fonts.gstatic.com https://ka-f.fontawesome.com data:; img-src 'self' https: data: blob:; connect-src 'self' https:; frame-src https://www.google.com https://www.youtube.com https://kuula.co; frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
