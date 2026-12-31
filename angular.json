@@ -27,7 +27,6 @@
               "rgbcolor"
             ],
             "assets": [
-              { "glob": ".htaccess", "input": ".", "output": "/" },
               "src/favicon.ico",
               "src/assets",
               {

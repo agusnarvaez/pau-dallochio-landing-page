@@ -1,5 +1,6 @@
 # Paula Dallochio — reglas de servidor (Hostinger/LiteSpeed/Apache)
-# Angular copia este archivo a la raíz del build publicado.
+# Sin uso desde la mudanza al VPS: ahí sirve nginx, que lo ignora. Las cabeceras van en bapps-console,
+# infra/vps/sites/pau-dallochio.conf. No publicarlo con el build.
 
 RewriteEngine On
 
