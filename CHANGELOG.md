@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.8.2](https://github.com/agusnarvaez/pau-dallochio-landing-page/compare/v1.8.1...v1.8.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* Aplicar y verificar las cabeceras de seguridad en producción (C-0162) ([#79](https://github.com/agusnarvaez/pau-dallochio-landing-page/issues/79)) ([9dd75e5](https://github.com/agusnarvaez/pau-dallochio-landing-page/commit/9dd75e5b5a87ed0901308331d79a07de050efb45))
+* **deps:** js-yaml, ws, minimatch y ua-parser-js sin vulnerabilidades conocidas ([#80](https://github.com/agusnarvaez/pau-dallochio-landing-page/issues/80)) ([c5b3fe9](https://github.com/agusnarvaez/pau-dallochio-landing-page/commit/c5b3fe90a115424ea343e2eb3214a0129271d746))
+* el build no publica el .htaccess ([#82](https://github.com/agusnarvaez/pau-dallochio-landing-page/issues/82)) ([9abf2d6](https://github.com/agusnarvaez/pau-dallochio-landing-page/commit/9abf2d6e4511218903f4f29d4bc3e11617237ecb))
+
 ## [1.8.1](https://github.com/agusnarvaez/pau-dallochio-landing-page/compare/v1.8.0...v1.8.1) (2026-12-28)
 
 
